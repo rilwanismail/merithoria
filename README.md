@@ -22,25 +22,13 @@ Docker Compose
 
 HTML and CSS
 
-3. Project Structure
-
-merithoria/
-├── app.py
-├── requirements.txt
-├── Dockerfile
-├── compose.yml
-├── README.md
-├── templates/
-├── static/
-└── screenshots/
-
-4. Building the Docker Image
+3. Building the Docker Image
 
 Build the application image using:
 
 docker build -t merithoria:v1 .
 
-5. Running the Application with Docker Compose
+4. Running the Application with Docker Compose
 
 Start the application:
 
@@ -58,7 +46,7 @@ Stop and remove the application container and network:
 
 docker compose down
 
-6. Docker Volume and Persistent Storage
+5. Docker Volume and Persistent Storage
 
 Merithoria uses a named Docker volume called merithoria_data to persist its SQLite database.
 
@@ -78,7 +66,7 @@ The volume can be inspected using:
 
 docker volume inspect merithoria_merithoria_data
 
-7. Docker Networking
+6. Docker Networking
 
 Docker Compose automatically creates a bridge network called:
 
@@ -94,6 +82,6 @@ Inspect the network using:
 
 docker network inspect merithoria_default
 
-8. Docker Hub Repository
+7. Docker Hub Repository
 
-Docker Hub Repository URL: https://hub.docker.com/repository/docker/rilwanabiodun/tsassignment/general
+Docker Hub Repository URL: https://hub.docker.com/repository/docker/rilwanabiodun/merithoria/general
