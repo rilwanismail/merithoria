@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Merithoria - Online Tutoring</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+        Merithoria
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#courses">Courses</a></li>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>Unlock Your Learning Potential</h1>
+
+        <p>
+            Welcome to Merithoria, where quality education meets
+            personalised learning. Learn at your pace and achieve
+            your academic goals with us.
+        </p>
+
+        <a href="#register" class="hero-button">
+            Get Started
+        </a>
+
+    </div>
+
+</section>
+
+<!-- Courses Section -->
+<section class="courses" id="courses">
+
+    <div class="section-heading">
+        <h2>Explore Our Courses</h2>
+        <p>Discover subjects designed to help you achieve academic excellence.</p>
+    </div>
+
+    <div class="course-container">
+
+        <div class="course-card">
+            <h3>Mathematics</h3>
+            <p>Build strong mathematical foundations and problem-solving skills.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>Biology</h3>
+            <p>Explore living organisms, human biology and the natural world.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>Chemistry</h3>
+            <p>Understand chemical reactions, elements and scientific principles.</p>
+        </div>
+
+        <div class="course-card">
+            <h3>Physics</h3>
+            <p>Discover the principles governing energy, matter and motion.</p>
+        </div>
+
+    </div>
+
+</section>
+
+    <h1>Welcome to Merithoria</h1>
+    <p>Your learning journey starts here!</p>
+
+    <h2>Student Registration</h2>
+
+    <form action="/register" method="POST">
+
+        <label>Full Name:</label><br>
+        <input type="text" name="fullname" required><br><br>
+
+        <label>Email Address:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label>Phone Number:</label><br>
+        <input type="tel" name="phone" required><br><br>
+
+        <label>Preferred Subject:</label><br>
+        <select name="subject" required>
+            <option value="">Select a subject</option>
+            <option value="Mathematics">Mathematics</option>
+            <option value="English">English Language</option>
+            <option value="Chemistry">Chemistry</option>
+            <option value="Biology">Biology</option>
+            <option value="Accounting">Accounting</option>
+            <option value="IELTS">IELTS</option>
+            <option value="SAT">SAT</option>
+        </select><br><br>
+
+        <label>Educational Level:</label><br>
+        <select name="level" required>
+            <option value="">Select your level</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+        </select><br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Registered Students</h2>
+
+    {% for student in students %}
+        <p>
+            {{ student['fullname'] }} -
+            {{ student['subject'] }} -
+            {{ student['level'] }}
+        </p>
+    {% else %}
+        <p>No students registered yet.</p>
+    {% endfor %}
+
+</body>
+</html>

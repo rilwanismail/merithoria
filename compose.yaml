@@ -1,0 +1,14 @@
+services:
+  web:
+    image: merithoria:v1
+    container_name: merithoria-container
+    ports:
+      - "8080:5000"
+    environment:
+      DATABASE_PATH: /app/data/students.db
+    volumes:
+      - merithoria_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  merithoria_data:
